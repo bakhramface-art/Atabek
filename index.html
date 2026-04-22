@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Travel | Premium Booking Experience</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { 
+                    colors: { 
+                        primary: '#6366f1', 
+                        secondary: '#1e293b', 
+                        accent: '#f59e0b',
+                        luxury: '#111827'
+                    },
+                    borderRadius: { '5xl': '3rem' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            transition: all 0.5s ease;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .dark .glass-nav { background: rgba(15, 23, 42, 0.7); }
+
+        .card-shadow {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        }
+        .dark .card-shadow { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+
+        .nav-link { 
+            position: relative;
+            transition: 0.3s;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 3px;
+            background: #6366f1; transition: 0.3s; border-radius: 10px;
+        }
+        .nav-active::after { width: 100%; }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px; width: 20px;
+            border-radius: 50%; background: #6366f1;
+            cursor: pointer; border: 4px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Swiper pagination */
+        .swiper-pagination-bullet { background: #fff !important; opacity: 0.7; }
+        .swiper-pagination-bullet-active { background: #6366f1 !important; width: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] dark:bg-gray-950 text-slate-900 dark:text-slate-100 overflow-x-hidden">
+
+    <nav class="glass-nav sticky top-0 z-50 px-6 py-4 border-b border-white/20 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div onclick="location.reload()" class="flex items-center gap-2 cursor-pointer group">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white rotate-12 group-hover:rotate-0 transition-transform">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <span class="text-2xl font-black tracking-tight text-luxury dark:text-white uppercase">G'ayrat<span class="text-primary italic text-lg">Travel</span></span>
+            </div>
+            
+            <div class="hidden md:flex bg-gray-100 dark:bg-gray-800/50 p-1 rounded-2xl">
+                <button onclick="changeTab('all', this)" class="nav-link px-6 py-2 rounded-xl text-sm font-bold nav-active transition-all">Hammasi</button>
+                <button onclick="changeTab('hotel', this)" class="nav-link px-6 py-2 rounded-xl text-sm font-bold text-slate-500 hover:text-primary transition-all">Mehmonxonalar</button>
+                <button onclick="changeTab('apartment', this)" class="nav-link px-6 py-2 rounded-xl text-sm font-bold text-slate-500 hover:text-primary transition-all">Xonadonlar</button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="compareBtn" onclick="showCompare()" class="hidden relative p-2 text-primary">
+                    <i class="fas fa-layer-group text-xl"></i>
+                    <span id="compareBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+                <button onclick="toggleDarkMode()" class="w-11 h-11 rounded-2xl bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:scale-110 active:scale-95 transition">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div class="mb-16 text-center" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">Keyingi <span class="text-primary underline decoration-indigo-200">Sayohatni</span> <br>Biz bilan rejalashtiring</h1>
+            <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto font-medium">O'zbekistonning eng yaxshi joylari, hamyonbop narxlar va 5 yulduzli servis xizmatingizda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+            <aside class="lg:col-span-1" id="filterSidebar">
+                <div class="bg-white dark:bg-gray-900 p-8 rounded-[2.5rem] card-shadow border border-gray-100 dark:border-gray-800 sticky top-32">
+                    <h3 class="text-xl font-extrabold mb-8 flex items-center gap-3">
+                        <span class="w-1.5 h-6 bg-primary rounded-full"></span> Filtrlar
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <label class="text-[11px] font-black text-slate-400 uppercase tracking-[2px] mb-3 block">Joy nomi</label>
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Qidirish..." 
+                                       class="w-full pl-12 pr-4 py-4 bg-slate-50 dark:bg-gray-800 rounded-2xl border-none outline-none ring-1 ring-slate-200 dark:ring-slate-700 focus:ring-2 focus:ring-primary transition-all font-semibold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-black text-slate-400 uppercase tracking-[2px] mb-3 block">Shahar tanlash</label>
+                            <select id="cityFilter" onchange="applyFilters()" class="w-full p-4 bg-slate-50 dark:bg-gray-800 rounded-2xl border-none outline-none ring-1 ring-slate-200 dark:ring-slate-700 focus:ring-2 focus:ring-primary font-bold appearance-none">
+                                <option value="all">Barcha manzillar</option>
+                                <option value="Toshkent">Toshkent shahri</option>
+                                <option value="Samarqand">Samarqand shahri</option>
+                                <option value="Buxoro">Buxoro shahri</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <label class="text-[11px] font-black text-slate-400 uppercase tracking-[2px]">Narx balansi</label>
+                                <span class="bg-primary/10 text-primary px-3 py-1 rounded-lg font-bold" id="priceDisplay">$1000</span>
+                            </div>
+                            <input type="range" id="priceRange" min="30" max="1000" value="1000" oninput="updatePrice(this.value)" 
+                                   class="custom-range w-full h-2 bg-slate-100 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                        </div>
+
+                        <button onclick="resetFilters()" class="w-full py-4 text-slate-400 hover:text-red-500 font-bold text-xs transition uppercase tracking-[1px] border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl">Barchasini o'chirish</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-3">
+                <div class="flex justify-between items-center mb-10">
+                    <div class="flex flex-col">
+                        <h2 id="tabHeading" class="text-3xl font-black text-luxury dark:text-white">Takliflar</h2>
+                        <span id="resultCount" class="text-slate-400 font-bold text-sm">Loading...</span>
+                    </div>
+                    <select id="sortOrder" onchange="applyFilters()" class="bg-transparent font-bold text-primary outline-none cursor-pointer">
+                        <option value="default">Saralash: Yangi</option>
+                        <option value="price-asc">Narx: Arzonroq</option>
+                        <option value="price-desc">Narx: Qimmatroq</option>
+                    </select>
+                </div>
+
+                <div id="hotelGrid" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6 bg-luxury/80 backdrop-blur-md">
+        <div class="bg-white dark:bg-gray-900 w-full max-w-lg p-10 rounded-[3rem] card-shadow relative">
+            <button onclick="closeBooking()" class="absolute top-8 right-8 text-slate-300 hover:text-red-500 transition"><i class="fas fa-times text-xl"></i></button>
+            
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-black mb-2" id="modalTitle">Band qilish</h3>
+                <p class="text-slate-400 font-medium">Ma'lumotlaringizni kiriting, 15 daqiqada aloqaga chiqamiz.</p>
+            </div>
+
+            <form class="space-y-6" onsubmit="event.preventDefault(); finishBooking()">
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase ml-2">To'liq ismingiz</label>
+                    <input type="text" required placeholder="Masalan: G'ayrat Jumaboyev" class="w-full p-5 bg-slate-50 dark:bg-gray-800 rounded-3xl outline-none focus:ring-2 ring-primary border-none font-semibold">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-400 uppercase ml-2">Telefon raqamingiz</label>
+                    <input type="tel" required placeholder="+998 90 123 45 67" class="w-full p-5 bg-slate-50 dark:bg-gray-800 rounded-3xl outline-none focus:ring-2 ring-primary border-none font-semibold">
+                </div>
+                <button class="btn-premium w-full text-white py-5 rounded-3xl font-black text-lg hover:scale-[1.02] active:scale-[0.98] transition-all">Tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        const database = [
+            { id: 1, type: 'hotel', name: "Hyatt Regency Luxury", city: "Toshkent", price: 210, rating: 5.0, hot: true, amenities: ['wifi', 'pool', 'food', 'spa'], img: ["https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800", "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"] },
+            { id: 2, type: 'hotel', name: "Registon Plaza Resort", city: "Samarqand", price: 120, rating: 4.8, hot: false, amenities: ['wifi', 'parking', 'food'], img: ["https://images.unsplash.com/photo-1551882547-ff43c63fe78d?w=800", "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800"] },
+            { id: 3, type: 'apartment', name: "Eco Park Penthouse", city: "Toshkent", price: 65, rating: 4.7, hot: true, amenities: ['wifi', 'kitchen', 'parking'], img: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"] },
+            { id: 4, type: 'apartment', name: "Buxoro Old City Flat", city: "Buxoro", price: 45, rating: 4.5, hot: false, amenities: ['wifi', 'kitchen'], img: ["https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800"] },
+            { id: 5, type: 'hotel', name: "Lotte City Palace", city: "Toshkent", price: 185, rating: 4.9, hot: false, amenities: ['wifi', 'pool', 'spa'], img: ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800"] },
+            { id: 6, type: 'apartment', name: "Samarqand Loft Studio", city: "Samarqand", price: 35, rating: 4.3, hot: true, amenities: ['wifi', 'kitchen'], img: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"] }
+        ];
+
+        let currentTab = 'all';
+        let compareList = [];
+
+        function render(data) {
+            const grid = document.getElementById('hotelGrid');
+            document.getElementById('resultCount').innerText = `${data.length} ta taklif topildi`;
+            
+            grid.innerHTML = data.map((item, index) => `
+                <div class="bg-white dark:bg-gray-900 rounded-[2.5rem] overflow-hidden card-shadow hover:translate-y-[-10px] transition-all duration-500 group border border-gray-100 dark:border-gray-800" data-aos="fade-up" data-aos-delay="${index * 50}">
+                    <div class="relative h-72">
+                        ${item.hot ? `<span class="absolute top-5 left-5 z-20 bg-primary text-white text-[10px] font-black px-4 py-2 rounded-xl uppercase tracking-widest shadow-lg shadow-indigo-500/50">Ommabop</span>` : ''}
+                        
+                        <div class="swiper mySwiper h-full">
+                            <div class="swiper-wrapper">
+                                ${item.img.map(img => `<div class="swiper-slide"><img src="${img}" class="w-full h-full object-cover"></div>`).join('')}
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 z-20 flex gap-2">
+                            ${renderAmenities(item.amenities)}
+                        </div>
+
+                        <button onclick="addToCompare(${item.id})" class="absolute top-5 right-5 z-20 w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all shadow-xl">
+                            <i class="fas fa-layer-group"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-black group-hover:text-primary transition-colors">${item.name}</h3>
+                            <div class="flex items-center text-accent bg-accent/10 px-3 py-1 rounded-lg font-black text-sm">
+                                <i class="fas fa-star mr-1"></i> ${item.rating}
+                            </div>
+                        </div>
+                        <p class="text-slate-400 font-bold mb-6 text-sm"><i class="fas fa-location-dot text-primary mr-2"></i>${item.city}</p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-slate-50 dark:border-gray-800">
+                            <div>
+                                <span class="text-3xl font-black text-primary">$${item.price}</span>
+                                <span class="text-slate-400 text-xs font-black uppercase tracking-widest"> /tun</span>
+                            </div>
+                            <button onclick="openBooking('${item.name}')" class="bg-secondary dark:bg-white dark:text-secondary text-white px-8 py-3.5 rounded-2xl font-black shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">Band qilish</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            new Swiper(".mySwiper", { 
+                pagination: { el: ".swiper-pagination", clickable: true },
+                nested: true,
+                effect: "fade"
+            });
+        }
+
+        function renderAmenities(list) {
+            const icons = { wifi: 'fa-wifi', pool: 'fa-person-swimming', food: 'fa-utensils', parking: 'fa-square-p', kitchen: 'fa-house-chimney', spa: 'fa-spa' };
+            return list.map(a => `<div class="w-9 h-9 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center text-white text-xs border border-white/20" title="${a}"><i class="fas ${icons[a]}"></i></div>`).join('');
+        }
+
+        function applyFilters() {
+            const city = document.getElementById('cityFilter').value;
+            const price = document.getElementById('priceRange').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const sort = document.getElementById('sortOrder').value;
+
+            let filtered = database.filter(item => {
+                return (city === 'all' || item.city === city) && 
+                       (item.price <= price) && 
+                       (item.name.toLowerCase().includes(search)) && 
+                       (currentTab === 'all' || item.type === currentTab);
+            });
+
+            if(sort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+            if(sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+
+            render(filtered);
+        }
+
+        function addToCompare(id) {
+            if(!compareList.includes(id)) {
+                compareList.push(id);
+                document.getElementById('compareBtn').classList.remove('hidden');
+                document.getElementById('compareBadge').innerText = compareList.length;
+                
+                // Kichik bildirishnoma
+                const btn = event.currentTarget;
+                btn.classList.add('bg-green-500', 'text-white');
+                setTimeout(() => btn.classList.remove('bg-green-500'), 1000);
+            }
+        }
+
+        function showCompare() {
+            const items = database.filter(h => compareList.includes(h.id));
+            document.getElementById('filterSidebar').classList.add('hidden');
+            document.getElementById('tabHeading').innerText = "Solishtirish jadvali";
+            
+            const grid = document.getElementById('hotelGrid');
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white dark:bg-gray-900 p-8 rounded-[3rem] card-shadow border-4 border-primary/10">
+                    <img src="${item.img[0]}" class="w-full h-48 object-cover rounded-[2rem] mb-6">
+                    <h3 class="text-2xl font-black mb-6">${item.name}</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between py-3 border-b border-slate-50 dark:border-gray-800">
+                            <span class="text-slate-400 font-bold">Narxi:</span>
+                            <span class="font-black text-primary">$${item.price}</span>
+                        </div>
+                        <div class="flex justify-between py-3 border-b border-slate-50 dark:border-gray-800">
+                            <span class="text-slate-400 font-bold">Reyting:</span>
+                            <span class="text-accent font-black">⭐ ${item.rating}</span>
+                        </div>
+                        <div class="flex justify-between py-3 border-b border-slate-50 dark:border-gray-800">
+                            <span class="text-slate-400 font-bold">Manzil:</span>
+                            <span class="font-black">${item.city}</span>
+                        </div>
+                    </div>
+                    <button onclick="compareList = compareList.filter(id => id !== ${item.id}); showCompare();" class="w-full mt-8 py-3 text-red-500 font-bold text-xs uppercase hover:bg-red-50 rounded-2xl transition">O'chirish</button>
+                </div>
+            `).join('');
+
+            if(compareList.length === 0) location.reload();
+        }
+
+        function updatePrice(v) {
+            document.getElementById('priceDisplay').innerText = `$${v}`;
+            applyFilters();
+        }
+
+        function changeTab(tab, el) {
+            currentTab = tab;
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.remove('nav-active', 'text-primary');
+                l.classList.add('text-slate-500');
+            });
+            el.classList.add('nav-active', 'text-primary');
+            el.classList.remove('text-slate-500');
+            document.getElementById('tabHeading').innerText = tab === 'all' ? 'Barcha takliflar' : (tab === 'hotel' ? 'Luxury Mehmonxonalar' : 'Premium Xonadonlar');
+            applyFilters();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('theme-icon').className = isDark ? 'fas fa-sun text-yellow-400' : 'fas fa-moon';
+        }
+
+        function openBooking(name) {
+            document.getElementById('modalTitle').innerText = name;
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function closeBooking() { document.getElementById('bookingModal').classList.add('hidden'); }
+        
+        function finishBooking() {
+            alert('Rahmat! Sizmimg bandligingiz qabul qilindi. Tez orada aloqaga chiqamiz.');
+            closeBooking();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('cityFilter').value = 'all';
+            document.getElementById('priceRange').value = 1000;
+            updatePrice(1000);
+        }
+
+        window.onload = () => render(database);
+    </script>
+</body>
+</html>
